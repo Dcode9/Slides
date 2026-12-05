@@ -4,24 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Presentations made by Dhairya Shah</title>
-  <meta name="description" content="Presentations and slide decks crafted by Dhairya Shah.">
+  <meta name="description" content="Interactive HTML5 presentations and slide decks crafted by Dhairya Shah.">
   <meta name="theme-color" content="#09090b">
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;450;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
+    /* ===========================================
+       DESIGN TOKENS
+       =========================================== */
     :root {
       --bg: #09090b;
-      --fg-primary: #ededed;
-      --fg-secondary: #71717a;
-      --fg-muted: #52525b;
-      --accent: #ffffff;
+      --surface-hover: rgba(255, 255, 255, 0.04);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --fg-primary: #f4f4f5;
+      --fg-secondary: #a1a1aa;
+      --fg-muted: #8b8b94;
+      --accent: #e8b86d;
+      --focus-ring: #f4f4f5;
+      --spotlight: rgba(232, 184, 109, 0.055);
+      --underline-fade: rgba(244, 244, 245, 0.55);
+
+      --font-display: "Instrument Serif", Georgia, serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-glide: cubic-bezier(0.23, 1, 0.32, 1);
-      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Geist", "Inter", system-ui, sans-serif;
+      --ease-glide: cubic-bezier(0.2, 0, 0, 1);
+      --dur-fast: 150ms;
+      --dur-base: 280ms;
+      --dur-stage: 450ms;
     }
 
     *, *::before, *::after {
@@ -30,17 +43,22 @@
       padding: 0;
     }
 
-    html, body {
-      height: 100%;
-      background-color: var(--bg);
-      color: var(--fg-primary);
-      font-family: var(--font);
+    html {
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
-      overflow: hidden;
-      user-select: none;
-      -webkit-user-select: none;
+      overflow-x: clip;
+      background-color: var(--bg);
+    }
+
+    body {
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--fg-primary);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.5;
+      overflow-x: clip;
     }
 
     /* Ambient Spotlight & Fine Grain */
@@ -49,8 +67,8 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      background: radial-gradient(680px circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.04), transparent 75%);
-      transition: opacity 0.6s ease;
+      background: radial-gradient(680px circle at var(--x, 50%) var(--y, 50%), var(--spotlight), transparent 72%);
+      transition: opacity var(--dur-stage) ease-out;
     }
 
     .grain {
@@ -58,7 +76,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.022;
+      opacity: 0.025;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
@@ -66,53 +84,64 @@
     .viewport {
       position: relative;
       z-index: 2;
-      height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(56px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
     }
 
     /* Central Stage */
     .center-stage {
+      width: 100%;
+      max-width: 680px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       position: relative;
-      transition: transform 0.65s var(--ease-out);
-      will-change: transform;
+      transition: transform var(--dur-stage) var(--ease-out);
     }
 
     .center-stage.expanded {
-      transform: translateY(-44px);
+      transform: translateY(-20px);
     }
 
     /* Central Master Trigger */
     .master-trigger {
       appearance: none;
       background: transparent;
-      border: none;
-      outline: none;
+      border: 1px solid transparent;
       cursor: pointer;
       color: var(--fg-primary);
-      font-family: inherit;
-      font-size: clamp(1.45rem, 2.6vw, 2.2rem);
-      font-weight: 450;
-      letter-spacing: -0.03em;
-      line-height: 1.25;
-      padding: 8px 18px;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.2vw, 3.25rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      text-wrap: balance;
+      overflow-wrap: break-word;
+      min-width: 0;
+      min-height: 44px;
+      padding: 10px 20px;
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      transition: color 0.3s ease, letter-spacing 0.35s var(--ease-out);
+      justify-content: center;
+      gap: 14px;
       border-radius: 9999px;
+      -webkit-tap-highlight-color: transparent;
+      transition: color var(--dur-base) ease-out, transform var(--dur-fast) ease-out;
+    }
+
+    .master-trigger:not(:disabled):active {
+      transform: scale(0.96);
     }
 
     .master-trigger:focus-visible {
-      outline: 1px solid rgba(255, 255, 255, 0.4);
+      outline: 2px solid var(--focus-ring);
       outline-offset: 6px;
     }
 
@@ -125,83 +154,80 @@
       content: "";
       position: absolute;
       left: 0;
-      bottom: -3px;
+      bottom: -4px;
       width: 100%;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      background: linear-gradient(90deg, transparent, var(--underline-fade), transparent);
       transform: scaleX(0);
       transform-origin: center;
-      transition: transform 0.4s var(--ease-out);
+      transition: transform var(--dur-stage) var(--ease-out);
     }
 
-    .master-trigger:hover .trigger-text::after {
-      transform: scaleX(1);
-    }
-
-    /* Minimalist plus / minus glyph */
+    /* Minimalist plus / close glyph */
     .trigger-indicator {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 16px;
-      height: 16px;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
       position: relative;
       color: var(--fg-secondary);
-      transition: color 0.3s ease, transform 0.45s var(--ease-spring);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9999px;
+      transition: color var(--dur-base) ease-out, border-color var(--dur-base) ease-out, transform var(--dur-stage) var(--ease-out);
     }
 
     .trigger-indicator svg {
       width: 13px;
       height: 13px;
       stroke-width: 1.6;
-      transition: transform 0.45s var(--ease-spring);
-    }
-
-    .master-trigger:hover {
-      color: #ffffff;
-    }
-
-    .master-trigger:hover .trigger-indicator {
-      color: #ffffff;
     }
 
     .center-stage.expanded .trigger-indicator {
       transform: rotate(45deg);
-      color: var(--fg-secondary);
+      color: var(--accent);
+      border-color: var(--accent);
     }
 
-    .center-stage.expanded .master-trigger:hover .trigger-indicator {
-      color: #ffffff;
-      transform: rotate(45deg) scale(1.1);
+    /* Disclosure Panel — compositor-friendly reveal without animating max-height */
+    .deck-panel {
+      width: 100%;
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: grid-template-rows var(--dur-stage) var(--ease-out), opacity var(--dur-base) ease-out, visibility var(--dur-base) ease-out;
     }
 
-    /* Pure Typography List (Zero UI) */
+    .center-stage.expanded .deck-panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .deck-panel-inner {
+      overflow: hidden;
+    }
+
+    /* Pure Typography List */
     .deck-list {
       list-style: none;
-      margin-top: 20px;
+      margin-top: 24px;
       width: 100%;
-      max-width: 640px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
-      opacity: 0;
-      max-height: 0;
-      overflow: visible;
-      pointer-events: none;
-      transition: opacity 0.35s ease, max-height 0.65s var(--ease-out);
-    }
-
-    .center-stage.expanded .deck-list {
-      opacity: 1;
-      max-height: 600px;
-      pointer-events: auto;
+      gap: 8px;
+      padding-bottom: 8px;
     }
 
     .deck-item {
       opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.4s var(--ease-out), transform 0.45s var(--ease-out);
+      transform: translateY(12px);
+      transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-stage) var(--ease-out);
       width: 100%;
       display: flex;
       justify-content: center;
@@ -210,7 +236,7 @@
     .center-stage.expanded .deck-item {
       opacity: 1;
       transform: translateY(0);
-      transition-delay: calc(var(--i) * 45ms);
+      transition-delay: calc(var(--i) * 50ms);
     }
 
     /* Individual Title Link */
@@ -218,28 +244,43 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
+      min-height: 44px;
       text-decoration: none;
-      color: rgba(237, 237, 237, 0.72);
-      font-size: clamp(1.1rem, 1.55vw, 1.35rem);
+      color: var(--fg-secondary);
+      font-size: clamp(1.05rem, 1.5vw, 1.25rem);
       font-weight: 400;
-      letter-spacing: -0.022em;
-      line-height: 1.35;
-      padding: 6px 18px;
+      letter-spacing: -0.015em;
+      line-height: 1.4;
+      padding: 8px 18px;
+      border-radius: 10px;
       position: relative;
-      outline: none;
-      transition: color 0.25s ease, opacity 0.3s ease, transform 0.28s var(--ease-glide), filter 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+      transition: color var(--dur-fast) ease-out, opacity var(--dur-base) ease-out, transform var(--dur-base) var(--ease-glide), background-color var(--dur-fast) ease-out;
       cursor: pointer;
     }
 
+    .deck-link:active {
+      transform: scale(0.96);
+    }
+
     .deck-link:focus-visible {
-      outline: 1px solid rgba(255, 255, 255, 0.4);
+      outline: 2px solid var(--focus-ring);
       outline-offset: 4px;
-      border-radius: 4px;
+      color: var(--fg-primary);
+    }
+
+    .deck-index {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg-muted);
+      transition: color var(--dur-fast) ease-out;
     }
 
     .deck-title {
       position: relative;
+      overflow-wrap: break-word;
     }
 
     .deck-title::after {
@@ -249,10 +290,10 @@
       bottom: -2px;
       width: 100%;
       height: 1px;
-      background: linear-gradient(90deg, rgba(255,255,255,0.7), transparent);
+      background: linear-gradient(90deg, var(--accent), transparent);
       transform: scaleX(0);
       transform-origin: left;
-      transition: transform 0.3s var(--ease-out);
+      transition: transform var(--dur-base) var(--ease-out);
     }
 
     /* Arrow cue */
@@ -260,32 +301,54 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       opacity: 0;
-      transform: translateX(-5px) translateY(1px);
-      transition: opacity 0.25s var(--ease-out), transform 0.28s var(--ease-out);
+      transform: translateX(-6px);
+      transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-out), color var(--dur-fast) ease-out;
       color: var(--fg-secondary);
     }
 
     .arrow-cue svg {
-      width: 13px;
-      height: 13px;
-      stroke-width: 1.5;
+      width: 14px;
+      height: 14px;
+      stroke-width: 1.6;
     }
 
-    /* Subtle Focus Dimming (Hover on fine pointers) */
+    /* Hover effects strictly gated to hover-capable pointers */
     @media (hover: hover) and (pointer: fine) {
+      .master-trigger:hover {
+        color: var(--fg-primary);
+      }
+
+      .master-trigger:hover .trigger-text::after {
+        transform: scaleX(1);
+      }
+
+      .master-trigger:hover .trigger-indicator {
+        color: var(--fg-primary);
+        border-color: var(--fg-primary);
+      }
+
+      .center-stage.expanded .master-trigger:hover .trigger-indicator {
+        color: var(--accent);
+        border-color: var(--accent);
+        transform: rotate(45deg) scale(1.06);
+      }
+
       .deck-list:hover .deck-link {
-        opacity: 0.24;
-        filter: blur(0.25px);
+        opacity: 0.35;
       }
 
       .deck-list:hover .deck-link:hover {
         opacity: 1;
-        color: #ffffff;
-        filter: none;
-        transform: translateX(6px);
+        color: var(--fg-primary);
+        background-color: var(--surface-hover);
+        transform: translateX(4px);
+      }
+
+      .deck-link:hover .deck-index {
+        color: var(--accent);
       }
 
       .deck-link:hover .deck-title::after {
@@ -294,42 +357,52 @@
 
       .deck-link:hover .arrow-cue {
         opacity: 1;
-        transform: translateX(0) translateY(1px);
-        color: #ffffff;
+        transform: translateX(0);
+        color: var(--accent);
       }
     }
 
-    /* Touch refinement */
-    @media (hover: none) {
-      .deck-link:active {
-        color: #ffffff;
-        transform: scale(0.98);
-      }
-    }
-
-    /* Subdued footer hint */
+    /* Subdued footer hint — natural case, untracked */
     .footer-note {
       position: fixed;
-      bottom: 24px;
-      font-size: 0.76rem;
-      letter-spacing: 0.05em;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      font-size: 0.8125rem;
       color: var(--fg-muted);
       opacity: 0;
-      transition: opacity 0.5s ease;
+      transition: opacity var(--dur-stage) ease-out;
       pointer-events: none;
-      text-transform: uppercase;
-      font-weight: 500;
+      font-weight: 400;
     }
 
     .center-stage.expanded ~ .footer-note {
-      opacity: 0.65;
+      opacity: 0.9;
     }
 
-    /* Reduced Motion */
+    /* Reduced Motion — keep gentle opacity cross-fade, remove travel/scale */
     @media (prefers-reduced-motion: reduce) {
-      .center-stage, .master-trigger, .deck-list, .deck-item, .deck-link, .arrow-cue, .trigger-indicator, .trigger-text::after, .deck-title::after {
-        transition-duration: 0.01ms !important;
+      .ambient-glow {
+        display: none;
+      }
+
+      .center-stage,
+      .master-trigger,
+      .deck-panel,
+      .deck-item,
+      .deck-link,
+      .arrow-cue,
+      .trigger-indicator,
+      .trigger-text::after,
+      .deck-title::after,
+      .footer-note {
+        transition-duration: 0.2s !important;
+        transition-delay: 0ms !important;
         animation: none !important;
+      }
+
+      .center-stage.expanded,
+      .deck-item,
+      .center-stage.expanded .deck-item,
+      .arrow-cue {
         transform: none !important;
       }
     }
@@ -343,17 +416,17 @@
 
   <!-- Viewport -->
   <main class="viewport">
-    
+
     <div class="center-stage" id="centerStage">
-      
+
       <!-- Minimalist Central Title & Micro-Interaction Trigger -->
-      <button 
-        type="button" 
-        class="master-trigger" 
-        id="masterTrigger" 
-        aria-expanded="false" 
-        aria-controls="deckList"
-        aria-label="Presentations made by Dhairya Shah. Click to view all presentations."
+      <button
+        type="button"
+        class="master-trigger"
+        id="masterTrigger"
+        aria-expanded="false"
+        aria-controls="deckPanel"
+        aria-label="Presentations made by Dhairya Shah. Toggle presentation list."
       >
         <span class="trigger-text">Presentations made by Dhairya Shah</span>
         <span class="trigger-indicator" aria-hidden="true">
@@ -364,74 +437,83 @@
         </span>
       </button>
 
-      <!-- Pure Typography Presentation List (Zero UI) -->
-      <ul class="deck-list" id="deckList" role="list">
-        
-        <li class="deck-item" style="--i:0">
-          <a class="deck-link" href="/english-x-sigma" data-index="0">
-            <span class="deck-title">Glimpses of India — Goa &amp; Sikkim</span>
-            <span class="arrow-cue" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </a>
-        </li>
+      <!-- Pure Typography Presentation List -->
+      <div class="deck-panel" id="deckPanel">
+        <div class="deck-panel-inner">
+          <ul class="deck-list" id="deckList" role="list">
 
-        <li class="deck-item" style="--i:1">
-          <a class="deck-link" href="/sciencev2" data-index="1">
-            <span class="deck-title">Improvement in Food Resources</span>
-            <span class="arrow-cue" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </a>
-        </li>
+            <li class="deck-item" style="--i:0">
+              <a class="deck-link" href="/english-x-sigma" data-index="0">
+                <span class="deck-index" aria-hidden="true">01</span>
+                <span class="deck-title">Glimpses of India — Goa &amp; Sikkim</span>
+                <span class="arrow-cue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </a>
+            </li>
 
-        <li class="deck-item" style="--i:2">
-          <a class="deck-link" href="/smvs" data-index="2">
-            <span class="deck-title">World Cup 2026</span>
-            <span class="arrow-cue" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </a>
-        </li>
+            <li class="deck-item" style="--i:1">
+              <a class="deck-link" href="/sciencev2" data-index="1">
+                <span class="deck-index" aria-hidden="true">02</span>
+                <span class="deck-title">Improvement in Food Resources</span>
+                <span class="arrow-cue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </a>
+            </li>
 
-        <li class="deck-item" style="--i:3">
-          <a class="deck-link" href="/yoga" data-index="3">
-            <span class="deck-title">Entrepreneurial Skills</span>
-            <span class="arrow-cue" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </a>
-        </li>
+            <li class="deck-item" style="--i:2">
+              <a class="deck-link" href="/smvs" data-index="2">
+                <span class="deck-index" aria-hidden="true">03</span>
+                <span class="deck-title">World Cup 2026</span>
+                <span class="arrow-cue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </a>
+            </li>
 
-        <li class="deck-item" style="--i:4">
-          <a class="deck-link" href="/frenchv2" data-index="4">
-            <span class="deck-title">Les Temps et La Conjugaison</span>
-            <span class="arrow-cue" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </a>
-        </li>
+            <li class="deck-item" style="--i:3">
+              <a class="deck-link" href="/yoga" data-index="3">
+                <span class="deck-index" aria-hidden="true">04</span>
+                <span class="deck-title">Entrepreneurial Skills</span>
+                <span class="arrow-cue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </a>
+            </li>
 
-      </ul>
+            <li class="deck-item" style="--i:4">
+              <a class="deck-link" href="/frenchv2" data-index="4">
+                <span class="deck-index" aria-hidden="true">05</span>
+                <span class="deck-title">Les Temps et La Conjugaison</span>
+                <span class="arrow-cue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </a>
+            </li>
+
+          </ul>
+        </div>
+      </div>
 
     </div>
 
-    <div class="footer-note" aria-hidden="true">ESC TO CLOSE</div>
+    <p class="footer-note" aria-hidden="true">Press Esc to close</p>
 
   </main>
 
@@ -439,7 +521,6 @@
     (function() {
       const stage = document.getElementById('centerStage');
       const trigger = document.getElementById('masterTrigger');
-      const glow = document.getElementById('ambientGlow');
       const links = Array.from(document.querySelectorAll('.deck-link'));
       let isExpanded = false;
 
@@ -491,13 +572,16 @@
         }
       });
 
-      // Subtle ambient spotlight tracking
-      window.addEventListener('pointermove', (e) => {
-        const x = (e.clientX / window.innerWidth) * 100;
-        const y = (e.clientY / window.innerHeight) * 100;
-        document.documentElement.style.setProperty('--x', `${x}%`);
-        document.documentElement.style.setProperty('--y', `${y}%`);
-      }, { passive: true });
+      // Subtle ambient spotlight tracking (only when reduced motion is not requested)
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion) {
+        window.addEventListener('pointermove', (e) => {
+          const x = (e.clientX / window.innerWidth) * 100;
+          const y = (e.clientY / window.innerHeight) * 100;
+          document.documentElement.style.setProperty('--x', `${x}%`);
+          document.documentElement.style.setProperty('--y', `${y}%`);
+        }, { passive: true });
+      }
 
       // Tactile sound on hover
       links.forEach((link) => {
@@ -531,6 +615,7 @@
       }
     })();
   </script>
+  <script src="/haptics.js" defer></script>
 
 </body>
 </html>

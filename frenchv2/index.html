@@ -2,7 +2,8 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f8f5e6">
     <title>Présentation de Français</title>
     
     <!-- React & ReactDOM -->
@@ -81,9 +82,57 @@
             100% { transform: scale(0.3) rotate(20deg) translate(500px, 800px); opacity: 0; }
         }
 
+        :root {
+            --paper-bg: #f8f5e6;
+            --paper-card: #ffffff;
+            --ink-primary: #1e293b;
+            --ink-muted: #475569;
+            --pin-red: #c92a2a;
+            --pin-blue: #0984e3;
+            --focus-ring: #c92a2a;
+        }
+
+        html {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: clip;
+        }
+
         .font-marker { font-family: 'Permanent Marker', cursive; }
         .font-serif { font-family: 'Playfair Display', serif; }
         .font-hand { font-family: 'Patrick Hand', cursive; }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+
+        .deck-ctrl-btn {
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 150ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+        }
+        .deck-ctrl-btn:focus-visible {
+            outline: 2px solid var(--focus-ring);
+            outline-offset: 3px;
+        }
+        .deck-ctrl-btn:not(:disabled):active {
+            transform: scale(0.96);
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .deck-ctrl-btn:not(:disabled):hover {
+                background-color: #f1f5f9;
+                transform: translateY(-1px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-float-bg,
+            .animate-pulse,
+            .animate-spin {
+                animation: none !important;
+            }
+            .slide-enter-element,
+            .slide-exit-element {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -290,7 +339,7 @@
                     {activeElements.map((el) => (
                         <div
                             key={el.id}
-                            className={`absolute transition-all duration-[1500ms] ease-in-out ${el.color} ${el.shape} mix-blend-multiply shadow-sm`}
+                            className={`absolute transition-[transform,opacity] duration-[1500ms] ease-in-out ${el.color} ${el.shape} mix-blend-multiply shadow-sm`}
                             style={{
                                 left: `${el.left}%`,
                                 top: `${el.top}%`,
@@ -402,7 +451,7 @@
                                     style={{ animationDelay: `${(idx+1)*0.2}s`, '--final-rotation': idx % 2 === 0 ? '3deg' : '-3deg' }}
                                 >
                                     <Pin color={idx === 0 ? "#00b894" : "#e17055"} />
-                                    <div className="bg-white p-4 pb-16 shadow-layered transition-all hover:scale-110 hover:z-20 crumpled-texture relative z-0">
+                                    <div className="bg-white p-4 pb-16 shadow-layered transition-transform duration-300 hover:scale-105 hover:z-20 crumpled-texture relative z-0">
                                         <div className="w-full h-60 bg-slate-100 mb-4 overflow-hidden relative">
                                             <img src={item.img} alt={item.title} className="w-full h-full object-cover" />
                                             <div className="absolute inset-0 border-[1px] border-black/10"></div>
@@ -500,7 +549,7 @@
                     <Pin color="#d63031" />
                 </div>
                 <h2 className="font-marker text-3xl text-slate-800 animate-pulse">Chargement...</h2>
-                <p className="font-hand text-xl text-slate-600 mt-2">{Math.round(progress)}%</p>
+                <p className="font-hand text-xl text-slate-600 mt-2 tabular-nums" aria-live="polite">{Math.round(progress)}%</p>
             </div>
         );
 
@@ -569,21 +618,36 @@
             useEffect(() => {
                 const handleKeyDown = (e) => {
                     if (isLoading) return;
-                    if (e.key === 'ArrowRight' || e.key === ' ') handleNext();
-                    if (e.key === 'ArrowLeft') handlePrev();
+                    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); handleNext(); }
+                    if (e.key === 'ArrowLeft') { e.preventDefault(); handlePrev(); }
+                    if (e.key === 'Escape' && isFullScreen) setIsFullScreen(false);
+                };
+                let touchStartX = 0;
+                const handleTouchStart = (e) => { touchStartX = e.changedTouches[0].screenX; };
+                const handleTouchEnd = (e) => {
+                    if (isLoading) return;
+                    const dx = e.changedTouches[0].screenX - touchStartX;
+                    if (dx < -48) handleNext();
+                    if (dx > 48) handlePrev();
                 };
                 window.addEventListener('keydown', handleKeyDown);
-                return () => window.removeEventListener('keydown', handleKeyDown);
-            }, [currentIndex, animState, isLoading]);
+                window.addEventListener('touchstart', handleTouchStart, { passive: true });
+                window.addEventListener('touchend', handleTouchEnd, { passive: true });
+                return () => {
+                    window.removeEventListener('keydown', handleKeyDown);
+                    window.removeEventListener('touchstart', handleTouchStart);
+                    window.removeEventListener('touchend', handleTouchEnd);
+                };
+            }, [currentIndex, animState, isLoading, isFullScreen]);
 
             const currentSlide = slidesData[currentIndex];
 
             if (isLoading) return <LoadingScreen progress={loadProgress} />;
 
             return (
-                <div className={`w-full h-screen overflow-hidden paper-texture-bg relative flex flex-col ${isFullScreen ? 'p-0' : 'p-4'}`}>
+                <div className={`w-full h-[100dvh] overflow-hidden paper-texture-bg relative flex flex-col ${isFullScreen ? 'p-0' : 'p-4'}`}>
                     <BackgroundManager config={currentSlide.bgConfig} />
-                    <div className={`flex-1 relative w-full h-full mx-auto rounded-xl overflow-hidden backdrop-blur-[1px] shadow-inner perspective-1000 z-10 transition-all duration-500 ${isFullScreen ? 'border-0' : 'border-0 md:border-4 border-slate-800/5'}`}>
+                    <main className={`flex-1 relative w-full h-full mx-auto rounded-xl overflow-hidden backdrop-blur-[1px] shadow-inner perspective-1000 z-10 transition-colors duration-300 ${isFullScreen ? 'border-0' : 'border-0 md:border-4 border-slate-800/5'}`}>
                         <div className="w-full h-full absolute inset-0 flex items-center justify-center">
                             <div key={currentIndex} className="w-full h-full">
                                 <SlideContent data={currentSlide} isExiting={animState === 'exiting'} />
@@ -592,33 +656,33 @@
 
                         {!isFullScreen && (
                             <div className="absolute top-4 right-4 z-[100] flex gap-2">
-                                <button onClick={() => setIsFullScreen(true)} className="p-2 bg-white rounded-full shadow-lg border border-slate-200 hover:bg-slate-50 transition-transform hover:scale-110">
+                                <button type="button" onClick={() => setIsFullScreen(true)} aria-label="Mode plein écran" className="deck-ctrl-btn min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 bg-white text-slate-800 rounded-full shadow-lg border border-slate-200">
                                     <Maximize2 size={18} />
                                 </button>
-                                <button onClick={() => window.location.reload()} className="p-2 bg-white rounded-full shadow-lg border border-slate-200 hover:bg-slate-50 transition-transform hover:scale-110">
+                                <button type="button" onClick={() => window.location.reload()} aria-label="Redémarrer la présentation" className="deck-ctrl-btn min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 bg-white text-slate-800 rounded-full shadow-lg border border-slate-200">
                                     <RotateCcw size={18} />
                                 </button>
                             </div>
                         )}
 
                         {!isFullScreen && (
-                            <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-[100] flex items-center gap-6 bg-white/90 px-6 py-2 rounded-full shadow-layered border border-slate-200">
-                                <button onClick={handlePrev} disabled={currentIndex === 0 || animState !== 'idle'} className={`p-3 rounded-full hover:bg-slate-100 transition-colors ${currentIndex === 0 ? 'opacity-30' : ''}`}>
-                                    <ArrowLeft size={24} className="text-slate-800" />
+                            <nav aria-label="Navigation des diapositives" className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-[100] flex items-center gap-4 bg-white/95 px-5 py-2 rounded-full shadow-layered border border-slate-200">
+                                <button type="button" onClick={handlePrev} disabled={currentIndex === 0 || animState !== 'idle'} aria-label="Diapositive précédente" className={`deck-ctrl-btn min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 rounded-full ${currentIndex === 0 ? 'opacity-35 cursor-not-allowed' : ''}`}>
+                                    <ArrowLeft size={22} className="text-slate-800" />
                                 </button>
-                                <div className="font-marker text-xl text-slate-800 w-16 text-center">{currentIndex + 1} / {slidesData.length}</div>
-                                <button onClick={handleNext} disabled={currentIndex === slidesData.length - 1 || animState !== 'idle'} className={`p-3 rounded-full hover:bg-slate-100 transition-colors ${currentIndex === slidesData.length - 1 ? 'opacity-30' : ''}`}>
-                                    <ArrowRight size={24} className="text-slate-800" />
+                                <div className="font-marker text-xl text-slate-800 min-w-[4.5rem] text-center tabular-nums" aria-live="polite">{currentIndex + 1} / {slidesData.length}</div>
+                                <button type="button" onClick={handleNext} disabled={currentIndex === slidesData.length - 1 || animState !== 'idle'} aria-label="Diapositive suivante" className={`deck-ctrl-btn min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 rounded-full ${currentIndex === slidesData.length - 1 ? 'opacity-35 cursor-not-allowed' : ''}`}>
+                                    <ArrowRight size={22} className="text-slate-800" />
                                 </button>
-                            </div>
+                            </nav>
                         )}
                         
                         {isFullScreen && currentIndex === 0 && (
-                            <div className="absolute bottom-10 w-full text-center text-slate-500 font-hand text-xl animate-pulse pointer-events-none">
-                                Utilisez les flèches du clavier pour naviguer
+                            <div className="absolute bottom-10 w-full text-center text-slate-600 font-hand text-xl pointer-events-none">
+                                Utilisez les flèches du clavier pour naviguer · Échap pour quitter
                             </div>
                         )}
-                    </div>
+                    </main>
                 </div>
             );
         }

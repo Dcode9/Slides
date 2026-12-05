@@ -2,51 +2,52 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#020617">
     <title>Improvement in Food Resources | Class 9 Presentation</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0">
     
     <style>
         :root {
-            --glass-bg: rgba(15, 23, 42, 0.6);
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-            --primary-accent: #fbbf24; /* Amber 400 */
+            --bg-stage: #020617;
+            --glass-bg: rgba(15, 23, 42, 0.68);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.32);
+            --primary-accent: #fbbf24;
+            --focus-ring: #fbbf24;
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
+            --font-display: 'Fraunces', serif;
+            --font-body: 'DM Sans', sans-serif;
         }
 
-        /* Enforce custom cursor everywhere */
-        *, *::before, *::after {
-            cursor: none !important;
+        html {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: clip;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #020617; /* Slate 950 */
+            font-family: var(--font-body);
+            background-color: var(--bg-stage);
             color: var(--text-primary);
             overflow: hidden;
-            height: 100vh;
-            width: 100vw;
-            user-select: none;
+            height: 100dvh;
+            width: 100%;
         }
 
         h1, h2, h3, .serif {
-            font-family: 'Playfair Display', serif;
+            font-family: var(--font-display);
+            text-wrap: balance;
         }
 
         /* --- Custom Cursor Canvas --- */
         #cursor-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 9999;
-            mix-blend-mode: exclusion;
+            display: none;
         }
 
         /* --- Background Mesh Animation --- */
@@ -66,9 +67,9 @@
             border-radius: 50%;
             filter: blur(80px);
             opacity: 0.5;
-            animation: float 20s infinite ease-in-out alternate;
-            /* Added transition for position changes with bouncy ease */
-            transition: top 2.5s cubic-bezier(0.34, 1.3, 0.64, 1), left 2.5s cubic-bezier(0.34, 1.3, 0.64, 1);
+            transform: translate3d(var(--bx, 0px), var(--by, 0px), 0);
+            transition: transform 2s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
         }
         .blob-1 { width: 60vw; height: 60vw; background: #3730a3; top: -10%; left: -10%; animation-duration: 25s; } /* Indigo */
         .blob-2 { width: 50vw; height: 50vw; background: #b45309; top: 40%; left: 60%; animation-duration: 22s; animation-delay: -5s; } /* Amber */
@@ -108,14 +109,16 @@
             align-items: center;
             justify-content: center;
             padding: 2rem;
+            visibility: hidden;
             opacity: 0;
             pointer-events: none;
-            transition: none;
         }
 
         .view-active {
+            visibility: visible;
             opacity: 1;
             pointer-events: auto;
+            z-index: 1;
         }
 
         /* Animations - Updated with Bouncy Easing */
@@ -142,7 +145,7 @@
             border-radius: 12px;
             transition: background 0.3s;
         }
-        .bullet-point:hover { background: rgba(255,255,255,0.05); }
+        @media (hover: hover) and (pointer: fine) { .bullet-point:hover { background: rgba(255,255,255,0.05); } }
         
         .marker-icon {
             background: rgba(251, 191, 36, 0.2);
@@ -160,8 +163,10 @@
         .img-card img {
             transition: transform 0.7s ease;
         }
-        .img-card:hover img {
-            transform: scale(1.05);
+        @media (hover: hover) and (pointer: fine) {
+            .img-card:hover img {
+                transform: scale(1.03);
+            }
         }
 
         /* Progress Bar & Controls */
@@ -193,10 +198,39 @@
         }
         .progress-fill {
             height: 100%;
-            background: #fbbf24;
-            width: 0%;
-            transition: width 0.5s ease;
-            box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+            background: var(--primary-accent);
+            width: 100%;
+            transform-origin: left center;
+            transform: scaleX(0.1);
+            transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+        }
+
+        .ctrl-btn {
+            min-width: 44px;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            transition: color 150ms ease-out, background-color 150ms ease-out, transform 150ms ease-out;
+        }
+        .ctrl-btn:focus-visible,
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--focus-ring);
+            outline-offset: 3px;
+        }
+        .ctrl-btn:not(:disabled):active {
+            transform: scale(0.96);
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .ctrl-btn:hover {
+                color: var(--primary-accent);
+                background-color: rgba(255, 255, 255, 0.08);
+            }
         }
 
         /* Watermark */
@@ -221,7 +255,6 @@
             background: #020617;
             z-index: 10000;
             display: flex;
-            flex-col;
             flex-direction: column;
             align-items: center;
             justify-content: center;
@@ -245,9 +278,7 @@
                 overflow-x: hidden;
             }
 
-            *, *::before, *::after {
-                cursor: auto !important;
-            }
+
 
             #cursor-canvas {
                 display: none;
@@ -292,6 +323,15 @@
             .blob-2 { width: 60vw; height: 60vw; }
             .blob-3 { width: 50vw; height: 50vw; }
         }
+        @media (prefers-reduced-motion: reduce) {
+            .animate-enter, .animate-scale, .loader-spinner {
+                animation-duration: 0.01ms !important;
+                animation-delay: 0ms !important;
+            }
+            .blob, .progress-fill, .progress-container, .img-card img {
+                transition-duration: 0.2s !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -300,7 +340,7 @@
     <div id="loader">
         <div class="loader-spinner"></div>
         <div class="text-amber-400 font-mono text-sm tracking-widest uppercase">Loading Assets...</div>
-        <div id="loader-progress" class="text-gray-500 text-xs mt-2 font-mono">0%</div>
+        <div id="loader-progress" class="text-gray-400 text-xs mt-2 font-mono tabular-nums" aria-live="polite">0%</div>
     </div>
 
     <!-- Background -->
@@ -331,25 +371,25 @@
     </div>
 
     <!-- Controls & Progress -->
-    <div id="ui-controls" class="progress-container glass-panel px-6 py-4">
-        <button onclick="prevSlide()" class="hover:text-amber-400 transition-colors" data-hover>
-            <span class="material-symbols-outlined">arrow_back</span>
+    <nav id="ui-controls" class="progress-container glass-panel px-4 py-2" aria-label="Presentation controls">
+        <button type="button" onclick="prevSlide()" class="ctrl-btn text-slate-200" aria-label="Previous slide" data-hover>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
         </button>
         
-        <span id="slide-count" class="text-sm font-mono text-gray-400 min-w-[3ch] text-center">1/10</span>
+        <span id="slide-count" class="text-sm font-mono text-slate-300 min-w-[4.5ch] text-center tabular-nums" aria-live="polite">1 / 11</span>
         
-        <div class="progress-track">
-            <div id="progress" class="progress-fill" style="width: 10%;"></div>
+        <div class="progress-track" aria-hidden="true">
+            <div id="progress" class="progress-fill"></div>
         </div>
 
-        <button onclick="nextSlide()" class="hover:text-amber-400 transition-colors" data-hover>
-            <span class="material-symbols-outlined">arrow_forward</span>
+        <button type="button" onclick="nextSlide()" class="ctrl-btn text-slate-200" aria-label="Next slide" data-hover>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
         </button>
         
-        <button onclick="toggleFullscreen()" class="ml-4 hover:text-white text-gray-400 transition-colors" data-hover>
-            <span class="material-symbols-outlined">fullscreen</span>
+        <button type="button" onclick="toggleFullscreen()" class="ctrl-btn text-slate-300" aria-label="Toggle fullscreen" data-hover>
+            <span class="material-symbols-outlined" aria-hidden="true">fullscreen</span>
         </button>
-    </div>
+    </nav>
 
     <script>
         /* * Content Data
@@ -552,14 +592,12 @@
             const b3T = 50 + ((index * 53) % 40);  // Range 50% to 90%
             const b3L = -10 + ((index * 67) % 90); // Range -10% to 80%
 
-            b1.style.top = `${b1T}%`;
-            b1.style.left = `${b1L}%`;
-            
-            b2.style.top = `${b2T}%`;
-            b2.style.left = `${b2L}%`;
-            
-            b3.style.top = `${b3T}%`;
-            b3.style.left = `${b3L}%`;
+            b1.style.setProperty('--bx', `${(b1L - 20) * 3}px`);
+            b1.style.setProperty('--by', `${(b1T - 20) * 3}px`);
+            b2.style.setProperty('--bx', `${(b2L - 40) * 3}px`);
+            b2.style.setProperty('--by', `${(b2T - 40) * 3}px`);
+            b3.style.setProperty('--bx', `${(b3L - 30) * 3}px`);
+            b3.style.setProperty('--by', `${(b3T - 60) * 3}px`);
         }
 
         // --- Render Functions ---
@@ -581,16 +619,16 @@
             if(old) {
                 old.classList.remove('view-active');
                 old.style.opacity = '0';
-                old.style.transform = 'scale(0.95)';
-                old.style.transition = 'all 0.5s ease';
-                setTimeout(() => old.remove(), 500);
+                old.style.transform = 'scale(0.98)';
+                old.style.transition = 'opacity 250ms ease-out, transform 250ms ease-out';
+                setTimeout(() => old.remove(), 260);
             }
 
             stage.appendChild(container);
             
             // Update UI
-            slideCount.innerText = `${index + 1}/${views.length}`;
-            progressFill.style.width = `${((index + 1) / views.length) * 100}%`;
+            slideCount.innerText = `${index + 1} / ${views.length}`;
+            progressFill.style.transform = `scaleX(${(index + 1) / views.length})`;
         }
 
         function generateHTML(data) {
@@ -722,7 +760,7 @@
                                     ${data.term}
                                 </h2>
                                 
-                                <div class="absolute top-full left-1/2 -translate-x-1/2 mt-8 w-[600px] glass-panel p-8 text-left opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 pointer-events-none z-20">
+                                <div class="absolute top-full left-1/2 -translate-x-1/2 mt-8 w-[600px] glass-panel p-8 text-left opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-[transform,opacity] duration-500 pointer-events-none z-20">
                                     <p class="text-2xl font-serif text-white mb-4">"${data.def}"</p>
                                     <div class="h-px w-full bg-white/20 mb-4"></div>
                                     <p class="text-amber-400 font-mono text-sm">${data.impact}</p>
@@ -832,7 +870,7 @@
                                 </div>
                                 <div class="space-y-2">
                                     ${data.layers.map((l, i) => `
-                                        <div class="p-4 border-l-2 border-white/20 hover:border-amber-400 hover:bg-white/5 transition-all cursor-pointer ${anim(`delay-${i+2}`)}" data-hover>
+                                        <div class="p-4 border-l-2 border-white/20 hover:border-amber-400 hover:bg-white/5 transition-colors duration-200 cursor-pointer ${anim(`delay-${i+2}`)}" data-hover>
                                             <div class="text-xs uppercase tracking-wider text-gray-400">${l.name}</div>
                                             <div class="text-xl md:text-2xl font-bold text-white">${l.fish}</div>
                                             <div class="text-sm text-gray-500">${l.desc}</div>
@@ -862,10 +900,10 @@
                                 <div class="absolute -inset-4 bg-gradient-to-r from-green-500 to-blue-500 opacity-20 blur-xl rounded-full"></div>
                                 <p class="relative text-2xl md:text-3xl font-light leading-relaxed text-gray-100">"${data.text}"</p>
                             </div>
-                            <div class="glass-panel p-2 inline-block ${anim('delay-3')}" onclick="switchSlide(0)" data-hover>
-                                <img src="${data.img}" class="h-32 w-64 object-cover rounded-xl opacity-60 hover:opacity-100 transition-opacity">
-                                <div class="mt-2 text-xs uppercase tracking-widest text-gray-400">Restart Presentation</div>
-                            </div>
+                            <button type="button" class="glass-panel p-2 inline-block cursor-pointer ${anim('delay-3')}" onclick="switchSlide(0)" aria-label="Restart presentation" data-hover>
+                                <img src="${data.img}" alt="Restart presentation thumbnail" class="h-32 w-64 object-cover rounded-xl opacity-75 transition-opacity">
+                                <span class="block mt-2 text-xs text-slate-300">Restart presentation</span>
+                            </button>
                         </div>
                     `;
 
@@ -878,7 +916,7 @@
                             <h1 class="text-5xl md:text-8xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 ${anim('delay-2')}">${data.title}</h1>
                             <p class="text-lg md:text-2xl text-gray-400 max-w-2xl ${anim('delay-3')}">${data.subtitle}</p>
                             <a href="${data.buttonLink}" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-bold text-lg md:text-xl px-8 md:px-12 py-4 md:py-5 rounded-2xl transition-all duration-300 shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 hover:scale-105 ${anim('delay-4')}" data-hover>
+                               class="inline-flex items-center gap-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-bold text-lg md:text-xl px-8 md:px-12 py-4 md:py-5 rounded-2xl transition-[transform,background-color,box-shadow] duration-200 shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 hover:scale-105 ${anim('delay-4')}" data-hover>
                                 <span class="material-symbols-outlined">play_arrow</span>
                                 ${data.buttonText}
                             </a>
@@ -1065,8 +1103,7 @@
             ctx.restore();
             requestAnimationFrame(loop);
         };
-        loop();
-
+        // Native system cursor preserved for accessibility and responsiveness
     </script>
 <script src="/haptics.js" defer></script></body>
 </html>

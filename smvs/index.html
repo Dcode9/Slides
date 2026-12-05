@@ -2,9 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07121f">
   <title>World Cup 2026 | Animated Presentation</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0">
   <style>
     :root {
@@ -17,29 +20,28 @@
       --sky: #38bdf8;
       --rose: #fb7185;
       --ink: #08111f;
+      --bg-stage: #07121f;
+      --fg-primary: #f8fafc;
+      --focus-ring: #fbbf24;
+      --font-display: "Archivo Black", sans-serif;
+      --font-body: "Space Grotesk", sans-serif;
     }
 
-    *, *::before, *::after { box-sizing: border-box; cursor: none !important; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip; }
 
     body {
       margin: 0;
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100dvh;
       overflow: hidden;
-      font-family: Inter, system-ui, sans-serif;
-      color: white;
-      background: #07121f;
-      user-select: none;
+      font-family: var(--font-body);
+      color: var(--fg-primary);
+      background: var(--bg-stage);
     }
 
     #cursor-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 9999;
-      mix-blend-mode: exclusion;
+      display: none;
     }
 
     .gradient-bg {
@@ -89,8 +91,9 @@
       border-radius: 50%;
       filter: blur(70px);
       opacity: 0.55;
-      animation: float 18s infinite ease-in-out alternate;
-      transition: top 1.8s ease, left 1.8s ease;
+      transform: translate3d(var(--bx, 0px), var(--by, 0px), 0);
+      transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
     }
 
     .blob-1 { width: 48vw; height: 48vw; background: #10b981; top: -18%; left: -10%; animation-duration: 24s; }
@@ -106,8 +109,8 @@
 
     main {
       position: relative;
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100dvh;
       overflow: hidden;
     }
 
@@ -118,11 +121,12 @@
       align-items: center;
       justify-content: center;
       padding: clamp(1.35rem, 4vw, 4rem);
+      visibility: hidden;
       opacity: 0;
       pointer-events: none;
     }
 
-    .view-active { opacity: 1; pointer-events: auto; }
+    .view-active { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
 
     .wrap {
       width: min(1180px, 100%);
@@ -143,6 +147,8 @@
 
     .headline {
       margin: 0;
+      font-family: var(--font-display);
+      text-wrap: balance;
       font-size: clamp(3.2rem, 8vw, 8.4rem);
       line-height: 0.9;
       font-weight: 900;
@@ -164,6 +170,8 @@
 
     .title {
       margin: 0 0 1.4rem;
+      font-family: var(--font-display);
+      text-wrap: balance;
       font-size: clamp(2.15rem, 5vw, 5.25rem);
       line-height: 0.98;
       font-weight: 900;
@@ -209,10 +217,13 @@
       transition: transform 0.8s ease;
     }
 
-    .photo-tile:hover img,
-    .fact-image:hover img,
-    .runner-photo:hover img {
-      transform: scale(1.06);
+    @media (hover: hover) and (pointer: fine) {
+      .photo-tile:hover img,
+      .fact-image:hover img,
+      .runner-photo:hover img {
+        transform: scale(1.03);
+      }
+        .icon-btn:hover, .pill-button:hover { background: var(--glass-strong); transform: translateY(-1px); }
     }
 
     .photo-tile::after,
@@ -507,7 +518,6 @@
       overflow-wrap: anywhere;
     }
 
-    .source-list a:hover { color: #fef3c7; }
 
     .ui-controls {
       position: fixed;
@@ -537,18 +547,45 @@
     }
 
     .icon-btn {
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
       display: grid;
       place-items: center;
-      border: 1px solid rgba(255,255,255,0.2);
-      color: white;
-      background: rgba(255,255,255,0.08);
-      transition: transform 0.18s ease, background 0.18s ease;
+      border: 1px solid var(--glass-border);
+      color: var(--fg-primary);
+      background: var(--glass-bg);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 150ms ease-out, background-color 150ms ease-out;
     }
 
-    .icon-btn:active, .pill-button:active, .answer:active { transform: scale(0.94); }
-    .nav-buttons { display: flex; gap: 0.8rem; }
+    .pill-button, .answer {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out;
+    }
+
+    .icon-btn:focus-visible,
+    .pill-button:focus-visible,
+    .answer:focus-visible,
+    .source-list a:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .icon-btn:not(:disabled):active,
+    .pill-button:not(:disabled):active,
+    .answer:not(:disabled):active { transform: scale(0.96); }
+
+    .nav-buttons { display: flex; align-items: center; gap: 0.75rem; }
+    .slide-counter {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+      min-width: 4ch;
+      text-align: center;
+    }
 
     .progress-shell {
       height: 5px;
@@ -560,11 +597,13 @@
 
     .progress-bar {
       height: 100%;
-      width: 0;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
       border-radius: inherit;
-      background: linear-gradient(90deg, #34d399, #fbbf24, #38bdf8);
-      box-shadow: 0 0 18px rgba(251,191,36,0.55);
-      transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      background: linear-gradient(90deg, var(--mint), var(--gold), var(--sky));
+      box-shadow: 0 0 18px rgba(251,191,36,0.45);
+      transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .animate-spring-up {
@@ -611,6 +650,16 @@
       .control-row { align-items: center; }
       .stage-note span:last-child, .pres-label { display: none; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wrap, .animate-spring-up, .animate-pop-out {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+      }
+      .blob, .progress-bar, .ui-controls, .photo-tile img, .fact-image img, .runner-photo img {
+        transition-duration: 0.2s !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -625,23 +674,24 @@
 
   <main id="stage"></main>
 
-  <div class="ui-controls">
+  <nav class="ui-controls" aria-label="Presentation controls">
     <div class="control-row">
-      <button class="pill-button glass-panel" onclick="toggleFullscreen()" data-hover aria-label="Toggle presentation mode">
-        <span class="material-symbols-outlined">aspect_ratio</span>
-        <span class="pres-label">PRES. MODE</span>
+      <button type="button" class="pill-button glass-panel" onclick="toggleFullscreen()" data-hover aria-label="Toggle presentation mode">
+        <span class="material-symbols-outlined" aria-hidden="true">aspect_ratio</span>
+        <span class="pres-label">Present</span>
       </button>
       <div class="nav-buttons">
-        <button class="icon-btn glass-panel" onclick="prevSlide()" data-hover aria-label="Previous slide">
-          <span class="material-symbols-outlined">arrow_back</span>
+        <button type="button" class="icon-btn glass-panel" onclick="prevSlide()" data-hover aria-label="Previous slide">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
         </button>
-        <button class="icon-btn glass-panel" onclick="nextSlide()" data-hover aria-label="Next slide">
-          <span class="material-symbols-outlined">arrow_forward</span>
+        <span id="slide-counter" class="slide-counter" aria-live="polite">1 / 10</span>
+        <button type="button" class="icon-btn glass-panel" onclick="nextSlide()" data-hover aria-label="Next slide">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
         </button>
       </div>
     </div>
-    <div class="progress-shell"><div id="progress" class="progress-bar"></div></div>
-  </div>
+    <div class="progress-shell" aria-hidden="true"><div id="progress" class="progress-bar"></div></div>
+  </nav>
 
   <script>
     const views = [
@@ -1074,7 +1124,10 @@
     }
 
     function updateProgress() {
-      progressBar.style.width = `${((currentIndex + 1) / views.length) * 100}%`;
+      const ratio = (currentIndex + 1) / views.length;
+      progressBar.style.transform = `scaleX(${ratio})`;
+      const counter = document.getElementById("slide-counter");
+      if (counter) counter.textContent = `${currentIndex + 1} / ${views.length}`;
     }
 
     function nextSlide() { switchSlide(currentIndex + 1); }
@@ -1083,8 +1136,10 @@
     function updateBackground(index) {
       document.querySelectorAll(".blob").forEach((blob, bIndex) => {
         const seed = (index + 3) * (bIndex + 7) * 19;
-        blob.style.top = `${(seed % 105) - 16}%`;
-        blob.style.left = `${((seed * 23) % 112) - 18}%`;
+        const bx = ((seed * 23) % 240) - 120;
+        const by = (seed % 180) - 90;
+        blob.style.setProperty("--bx", `${bx}px`);
+        blob.style.setProperty("--by", `${by}px`);
       });
     }
 
@@ -1143,10 +1198,18 @@
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowRight" || event.key === " ") nextSlide();
-      if (event.key === "ArrowLeft") prevSlide();
+      if (event.key === "ArrowRight" || event.key === " ") { event.preventDefault(); nextSlide(); }
+      if (event.key === "ArrowLeft") { event.preventDefault(); prevSlide(); }
       if (event.key.toLowerCase() === "f") toggleFullscreen();
     });
+
+    let touchStartX = 0;
+    document.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (dx < -48) nextSlide();
+      if (dx > 48) prevSlide();
+    }, { passive: true });
 
     const canvas = document.getElementById("cursor-canvas");
     const ctx = canvas.getContext("2d");
@@ -1269,7 +1332,7 @@
       ctx.restore();
       requestAnimationFrame(loop);
     }
-    loop();
+    // Native system cursor preserved for accessibility and responsiveness
   </script>
 <script src="/haptics.js" defer></script></body>
 </html>
