@@ -3,25 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Presentations made by Dhairya Shah</title>
-  <meta name="description" content="Presentations and slide decks crafted by Dhairya Shah.">
-  <meta name="theme-color" content="#09090b">
-  
+  <title>D’Slides: Interactive Presentations by Dhairya Shah</title>
+  <meta name="description" content="Interactive HTML5 presentations and visual slide decks crafted by Dhairya Shah for D’Verse.">
+  <meta name="theme-color" content="#f5f2eb">
+  <meta property="og:title" content="D’Slides: Interactive Presentations by Dhairya Shah">
+  <meta property="og:description" content="Explore interactive HTML5 slide decks crafted by Dhairya Shah for D’Verse.">
+  <meta property="og:type" content="website">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;450;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
+    /* Hallmark v2.0.0 | genre: editorial | theme: paper-atelier (custom) | shape: index-first | signature: asymmetric archival deck catalogue with live filtering */
+    /* critique: replaced collapsed monochrome trigger with an open editorial folio where all D’Slides decks are scannable at 1280x800, token-driven, and keyboard-accessible. */
+
     :root {
-      --bg: #09090b;
-      --fg-primary: #ededed;
-      --fg-secondary: #71717a;
-      --fg-muted: #52525b;
-      --accent: #ffffff;
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-glide: cubic-bezier(0.23, 1, 0.32, 1);
-      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Geist", "Inter", system-ui, sans-serif;
+      --bg-canvas: #f5f2eb;
+      --bg-surface: #fbf9f5;
+      --bg-subtle: #ebe6dc;
+      --ink-primary: #181715;
+      --ink-secondary: #534f49;
+      --ink-muted: #6e6961;
+      --accent: #b8421e;
+      --accent-hover: #9a3517;
+      --accent-tint: #f4e4de;
+      --ink-on-accent: #fbf9f5;
+      --border-hairline: #dcd6ca;
+      --border-strong: #bfb7a8;
+      --focus-ring: #b8421e;
+      --swatch-diorama: #274e52;
+      --swatch-botanical: #1e3326;
+      --swatch-stadium: #1f7a52;
+      --swatch-editorial: #b8421e;
+      --swatch-atelier: #a3323e;
+      --font-display: "Fraunces", serif;
+      --font-body: "DM Sans", sans-serif;
+      --font-mono: "IBM Plex Mono", monospace;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --ease-out: cubic-bezier(0.2, 0, 0, 1);
+      --container-max: 1160px;
     }
 
     *, *::before, *::after {
@@ -31,506 +54,848 @@
     }
 
     html, body {
-      height: 100%;
-      background-color: var(--bg);
-      color: var(--fg-primary);
-      font-family: var(--font);
+      min-height: 100%;
+      overflow-x: clip;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
-      overflow: hidden;
-      user-select: none;
-      -webkit-user-select: none;
+      scroll-padding-block-start: 80px;
     }
 
-    /* Ambient Spotlight & Fine Grain */
-    .ambient-glow {
+    ::selection {
+      background-color: var(--accent-tint);
+      color: var(--ink-primary);
+    }
+
+    .skip-link {
       position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background: radial-gradient(680px circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.04), transparent 75%);
-      transition: opacity 0.6s ease;
+      inset-block-start: -100px;
+      inset-inline-start: 16px;
+      z-index: 100;
+      padding: 12px 20px;
+      background-color: var(--ink-primary);
+      color: var(--ink-on-accent);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-weight: 500;
+      transition: transform 0.15s var(--ease-out);
     }
 
-    .grain {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.022;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    .skip-link:focus-visible {
+      inset-block-start: 16px;
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
     }
 
-    /* Main Viewport Container */
-    .viewport {
-      position: relative;
-      z-index: 2;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
-    /* Central Stage */
-    .center-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      position: relative;
-      transition: transform 0.65s var(--ease-out);
-      will-change: transform;
-    }
-
-    .center-stage.expanded {
-      transform: translateY(-44px);
-    }
-
-    /* Central Master Trigger */
-    .master-trigger {
-      appearance: none;
-      background: transparent;
-      border: none;
-      outline: none;
-      cursor: pointer;
-      color: var(--fg-primary);
-      font-family: inherit;
-      font-size: clamp(1.45rem, 2.6vw, 2.2rem);
-      font-weight: 450;
-      letter-spacing: -0.03em;
-      line-height: 1.25;
-      padding: 8px 18px;
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      transition: color 0.3s ease, letter-spacing 0.35s var(--ease-out);
-      border-radius: 9999px;
-    }
-
-    .master-trigger:focus-visible {
-      outline: 1px solid rgba(255, 255, 255, 0.4);
-      outline-offset: 6px;
-    }
-
-    .trigger-text {
-      position: relative;
-      display: inline-block;
-    }
-
-    .trigger-text::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -3px;
+    .shell {
       width: 100%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-      transform: scaleX(0);
-      transform-origin: center;
-      transition: transform 0.4s var(--ease-out);
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 24px;
     }
 
-    .master-trigger:hover .trigger-text::after {
-      transform: scaleX(1);
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
     }
 
-    /* Minimalist plus / minus glyph */
-    .trigger-indicator {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 16px;
-      height: 16px;
-      position: relative;
-      color: var(--fg-secondary);
-      transition: color 0.3s ease, transform 0.45s var(--ease-spring);
-    }
-
-    .trigger-indicator svg {
-      width: 13px;
-      height: 13px;
-      stroke-width: 1.6;
-      transition: transform 0.45s var(--ease-spring);
-    }
-
-    .master-trigger:hover {
-      color: #ffffff;
-    }
-
-    .master-trigger:hover .trigger-indicator {
-      color: #ffffff;
-    }
-
-    .center-stage.expanded .trigger-indicator {
-      transform: rotate(45deg);
-      color: var(--fg-secondary);
-    }
-
-    .center-stage.expanded .master-trigger:hover .trigger-indicator {
-      color: #ffffff;
-      transform: rotate(45deg) scale(1.1);
-    }
-
-    /* Pure Typography List (Zero UI) */
-    .deck-list {
-      list-style: none;
-      margin-top: 20px;
-      width: 100%;
-      max-width: 640px;
+    .header-inner {
       display: flex;
-      flex-direction: column;
       align-items: center;
+      justify-content: space-between;
       gap: 16px;
-      opacity: 0;
-      max-height: 0;
-      overflow: visible;
-      pointer-events: none;
-      transition: opacity 0.35s ease, max-height 0.65s var(--ease-out);
+      min-height: 68px;
+      padding-block: 12px;
     }
 
-    .center-stage.expanded .deck-list {
-      opacity: 1;
-      max-height: 600px;
-      pointer-events: auto;
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      min-height: 44px;
+      padding-inline: 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      background-color: var(--ink-primary);
+      color: var(--ink-on-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.125rem;
+      letter-spacing: -0.015em;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding-inline: 4px;
+      border-radius: var(--radius-sm);
+      transition: color 0.15s var(--ease-out);
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: 48px 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 40px;
+      align-items: end;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      text-wrap: balance;
+      overflow-wrap: break-word;
+      min-width: 0;
+      max-width: 16ch;
+    }
+
+    .hero-lead {
+      margin-top: 16px;
+      font-size: 1.0625rem;
+      color: var(--ink-secondary);
+      max-width: 50ch;
+      text-wrap: pretty;
+    }
+
+    .hero-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 12px 20px;
+      background-color: var(--accent);
+      color: var(--ink-on-accent);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s var(--ease-out), border-color 0.15s var(--ease-out), transform 0.15s var(--ease-out);
+    }
+
+    .btn-primary:not(:disabled):active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary:disabled,
+    .filter-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .hero-aside {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px 24px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+    }
+
+    .aside-title {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .aside-text {
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+      text-wrap: pretty;
+    }
+
+    .aside-keys {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .key-cap {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--ink-primary);
+    }
+
+    /* Filter Bar */
+    .catalogue-section {
+      padding-block: 36px 56px;
+    }
+
+    .catalogue-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.5rem;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      background-color: var(--bg-surface);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s var(--ease-out), color 0.15s var(--ease-out), border-color 0.15s var(--ease-out), transform 0.15s var(--ease-out);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--ink-primary);
+      color: var(--ink-on-accent);
+      border-color: var(--ink-primary);
+    }
+
+    .filter-btn:not(:disabled):active {
+      transform: scale(0.96);
+    }
+
+    /* Asymmetric Editorial Grid */
+    .deck-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 20px;
     }
 
     .deck-item {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.4s var(--ease-out), transform 0.45s var(--ease-out);
-      width: 100%;
+      min-width: 0;
       display: flex;
-      justify-content: center;
     }
 
-    .center-stage.expanded .deck-item {
-      opacity: 1;
-      transform: translateY(0);
-      transition-delay: calc(var(--i) * 45ms);
+    .deck-item.is-featured {
+      grid-column: 1 / -1;
     }
 
-    /* Individual Title Link */
-    .deck-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+    .deck-item.is-hidden {
+      display: none;
+    }
+
+    .deck-card {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      padding: 24px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
       text-decoration: none;
-      color: rgba(237, 237, 237, 0.72);
-      font-size: clamp(1.1rem, 1.55vw, 1.35rem);
-      font-weight: 400;
-      letter-spacing: -0.022em;
-      line-height: 1.35;
-      padding: 6px 18px;
-      position: relative;
-      outline: none;
-      transition: color 0.25s ease, opacity 0.3s ease, transform 0.28s var(--ease-glide), filter 0.3s ease;
-      cursor: pointer;
+      color: var(--ink-primary);
+      transition: transform 0.2s var(--ease-out), border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
     }
 
-    .deck-link:focus-visible {
-      outline: 1px solid rgba(255, 255, 255, 0.4);
-      outline-offset: 4px;
-      border-radius: 4px;
+    .deck-item.is-featured .deck-card {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      padding: 32px;
+      align-items: center;
+    }
+
+    .deck-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .deck-title {
-      position: relative;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.25rem, 2vw, 1.625rem);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+      overflow-wrap: break-word;
+      min-width: 0;
     }
 
-    .deck-title::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -2px;
-      width: 100%;
-      height: 1px;
-      background: linear-gradient(90deg, rgba(255,255,255,0.7), transparent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s var(--ease-out);
+    .deck-item.is-featured .deck-title {
+      font-size: clamp(1.625rem, 2.8vw, 2.25rem);
     }
 
-    /* Arrow cue */
-    .arrow-cue {
+    .deck-desc {
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      max-width: 54ch;
+      text-wrap: pretty;
+    }
+
+    .deck-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .deck-slides {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    .deck-open {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      width: 14px;
-      height: 14px;
-      opacity: 0;
-      transform: translateX(-5px) translateY(1px);
-      transition: opacity 0.25s var(--ease-out), transform 0.28s var(--ease-out);
-      color: var(--fg-secondary);
-    }
-
-    .arrow-cue svg {
-      width: 13px;
-      height: 13px;
-      stroke-width: 1.5;
-    }
-
-    /* Subtle Focus Dimming (Hover on fine pointers) */
-    @media (hover: hover) and (pointer: fine) {
-      .deck-list:hover .deck-link {
-        opacity: 0.24;
-        filter: blur(0.25px);
-      }
-
-      .deck-list:hover .deck-link:hover {
-        opacity: 1;
-        color: #ffffff;
-        filter: none;
-        transform: translateX(6px);
-      }
-
-      .deck-link:hover .deck-title::after {
-        transform: scaleX(1);
-      }
-
-      .deck-link:hover .arrow-cue {
-        opacity: 1;
-        transform: translateX(0) translateY(1px);
-        color: #ffffff;
-      }
-    }
-
-    /* Touch refinement */
-    @media (hover: none) {
-      .deck-link:active {
-        color: #ffffff;
-        transform: scale(0.98);
-      }
-    }
-
-    /* Subdued footer hint */
-    .footer-note {
-      position: fixed;
-      bottom: 24px;
-      font-size: 0.76rem;
-      letter-spacing: 0.05em;
-      color: var(--fg-muted);
-      opacity: 0;
-      transition: opacity 0.5s ease;
-      pointer-events: none;
-      text-transform: uppercase;
+      gap: 8px;
+      font-size: 0.9375rem;
       font-weight: 500;
+      color: var(--accent);
     }
 
-    .center-stage.expanded ~ .footer-note {
-      opacity: 0.65;
+    .deck-open svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease-out);
+    }
+
+    /* Visual Swatch Stage Preview */
+    .stage-preview {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      color: var(--ink-on-accent);
+      background-color: var(--swatch-diorama);
+    }
+
+    .stage-preview.is-botanical {
+      background-color: var(--swatch-botanical);
+    }
+
+    .stage-preview.is-stadium {
+      background-color: var(--swatch-stadium);
+    }
+
+    .stage-preview.is-editorial {
+      background-color: var(--swatch-editorial);
+    }
+
+    .stage-preview.is-atelier {
+      background-color: var(--swatch-atelier);
+    }
+
+    .stage-preview svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Archive Row */
+    .archive-section {
+      padding-block: 32px 48px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .archive-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .archive-heading {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .archive-note {
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+    }
+
+    .archive-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .archive-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 56px;
+      padding: 16px 20px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      color: var(--ink-primary);
+      transition: border-color 0.15s var(--ease-out), background-color 0.15s var(--ease-out);
+    }
+
+    .archive-link-title {
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    .archive-link-meta {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding-block: 24px 36px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-link {
+      color: var(--ink-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Focus Rings (Instant) */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Hover States Gated for Pointer Devices */
+    @media (hover: hover) {
+      .nav-link:hover,
+      .footer-link:hover {
+        color: var(--ink-primary);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+
+      .filter-btn:hover {
+        border-color: var(--border-strong);
+        color: var(--ink-primary);
+      }
+
+      .filter-btn[aria-pressed="true"]:hover {
+        color: var(--ink-on-accent);
+      }
+
+      .deck-card:hover {
+        border-color: var(--border-strong);
+        transform: translateY(-2px);
+      }
+
+      .deck-card:hover .deck-open svg {
+        transform: translateX(3px);
+      }
+
+      .archive-link:hover {
+        border-color: var(--border-strong);
+        background-color: var(--bg-subtle);
+      }
+    }
+
+    /* Responsive Collapse */
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: 36px 28px;
+        gap: 24px;
+      }
+
+      .deck-grid,
+      .deck-item.is-featured .deck-card,
+      .archive-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .deck-item.is-featured .deck-card {
+        padding: 24px;
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .shell {
+        padding-inline: 16px;
+      }
+
+      .header-nav {
+        gap: 16px;
+      }
     }
 
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
-      .center-stage, .master-trigger, .deck-list, .deck-item, .deck-link, .arrow-cue, .trigger-indicator, .trigger-text::after, .deck-title::after {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
-        animation: none !important;
-        transform: none !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#decks">Skip to presentations</a>
 
-  <!-- Ambient Light Follower -->
-  <div class="ambient-glow" id="ambientGlow" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
-
-  <!-- Viewport -->
-  <main class="viewport">
-    
-    <div class="center-stage" id="centerStage">
-      
-      <!-- Minimalist Central Title & Micro-Interaction Trigger -->
-      <button 
-        type="button" 
-        class="master-trigger" 
-        id="masterTrigger" 
-        aria-expanded="false" 
-        aria-controls="deckList"
-        aria-label="Presentations made by Dhairya Shah. Click to view all presentations."
-      >
-        <span class="trigger-text">Presentations made by Dhairya Shah</span>
-        <span class="trigger-indicator" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-          </svg>
-        </span>
-      </button>
-
-      <!-- Pure Typography Presentation List (Zero UI) -->
-      <ul class="deck-list" id="deckList" role="list">
-        
-        <li class="deck-item" style="--i:0">
-          <a class="deck-link" href="/english-x-sigma" data-index="0">
-            <span class="deck-title">Glimpses of India — Goa &amp; Sikkim</span>
-            <span class="arrow-cue" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </a>
-        </li>
-
-        <li class="deck-item" style="--i:1">
-          <a class="deck-link" href="/sciencev2" data-index="1">
-            <span class="deck-title">Improvement in Food Resources</span>
-            <span class="arrow-cue" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </a>
-        </li>
-
-        <li class="deck-item" style="--i:2">
-          <a class="deck-link" href="/smvs" data-index="2">
-            <span class="deck-title">World Cup 2026</span>
-            <span class="arrow-cue" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </a>
-        </li>
-
-        <li class="deck-item" style="--i:3">
-          <a class="deck-link" href="/yoga" data-index="3">
-            <span class="deck-title">Entrepreneurial Skills</span>
-            <span class="arrow-cue" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </a>
-        </li>
-
-        <li class="deck-item" style="--i:4">
-          <a class="deck-link" href="/frenchv2" data-index="4">
-            <span class="deck-title">Les Temps et La Conjugaison</span>
-            <span class="arrow-cue" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </a>
-        </li>
-
-      </ul>
-
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-name">D’Slides</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#decks">Decks</a>
+        <a class="nav-link" href="#archive">Archive</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="footer-note" aria-hidden="true">ESC TO CLOSE</div>
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <h1 class="hero-title" id="hero-heading">Interactive presentations by Dhairya Shah</h1>
+        <p class="hero-lead">Browser-native HTML5 decks locked to a 16:9 stage with keyboard controls.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="/english-x-sigma">
+            <span>Open featured deck</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
 
+      <aside class="hero-aside" aria-label="Deck navigation shortcuts">
+        <h2 class="aside-title">Built for live presenting</h2>
+        <p class="aside-text">Every deck scales cleanly to 1920 by 1080 across projectors, laptops, and phones. Use arrow keys or swipe to advance slides.</p>
+        <div class="aside-keys" aria-hidden="true">
+          <span class="key-cap">Left / Right</span>
+          <span class="key-cap">Space</span>
+          <span class="key-cap">F Fullscreen</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="catalogue-section" id="decks" aria-labelledby="catalogue-heading">
+      <div class="catalogue-bar">
+        <h2 class="section-heading" id="catalogue-heading">Presentation catalogue</h2>
+        <div class="filter-group" role="group" aria-label="Filter presentations by subject">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All decks</button>
+          <button type="button" class="filter-btn" data-filter="humanities" aria-pressed="false">Humanities</button>
+          <button type="button" class="filter-btn" data-filter="science" aria-pressed="false">Science</button>
+          <button type="button" class="filter-btn" data-filter="sports" aria-pressed="false">Sports and skills</button>
+        </div>
+      </div>
+
+      <ul class="deck-grid" id="deckList" role="list">
+        <li class="deck-item is-featured" data-category="humanities">
+          <a class="deck-card" href="/english-x-sigma">
+            <div class="deck-body">
+              <h3 class="deck-title">Glimpses of India: Goa and Sikkim</h3>
+              <p class="deck-desc">A handcrafted multiplane paper-cut diorama tracing Goan bakehouses and Sikkimese mountain heritage, complete with day and night lighting, an interactive quiz, and speaker notes.</p>
+              <div class="deck-footer">
+                <span class="deck-slides">01 / 16 slides</span>
+                <span class="deck-open">
+                  <span>Open presentation</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <div class="stage-preview" aria-hidden="true">
+              <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="180" fill="#274e52"/>
+                <circle cx="248" cy="46" r="22" fill="#f3e8d2" opacity="0.9"/>
+                <path d="M0 120 L74 68 L148 112 L224 54 L320 116 L320 180 L0 180 Z" fill="#5f7f5b"/>
+                <path d="M0 142 L92 104 L184 134 L272 96 L320 128 L320 180 L0 180 Z" fill="#9bb89b"/>
+                <path d="M0 158 C80 146 160 166 240 150 C280 142 304 148 320 154 L320 180 L0 180 Z" fill="#d9a45b"/>
+              </svg>
+            </div>
+          </a>
+        </li>
+
+        <li class="deck-item" data-category="science">
+          <a class="deck-card" href="/sciencev2">
+            <div class="stage-preview is-botanical" aria-hidden="true">
+              <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="180" fill="#141c16"/>
+                <polygon points="96,42 132,62 132,102 96,122 60,102 60,62" stroke="#d49a38" stroke-width="2" fill="#1e2b21"/>
+                <polygon points="168,42 204,62 204,102 168,122 132,102 132,62" stroke="#d49a38" stroke-width="2" fill="#253629"/>
+                <polygon points="132,102 168,122 168,162 132,180 96,162 96,122" stroke="#6d9e74" stroke-width="2" fill="#19241c"/>
+                <circle cx="246" cy="90" r="28" stroke="#d49a38" stroke-width="2" stroke-dasharray="4 4"/>
+              </svg>
+            </div>
+            <div class="deck-body">
+              <h3 class="deck-title">Improvement in Food Resources</h3>
+              <p class="deck-desc">Apiculture species, pasturage science, crop production management, and animal husbandry paired with an interactive review quiz.</p>
+              <div class="deck-footer">
+                <span class="deck-slides">02 / 12 slides</span>
+                <span class="deck-open">
+                  <span>Open presentation</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </li>
+
+        <li class="deck-item" data-category="sports">
+          <a class="deck-card" href="/smvs">
+            <div class="stage-preview is-stadium" aria-hidden="true">
+              <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="180" fill="#12181c"/>
+                <rect x="28" y="26" width="264" height="128" rx="8" stroke="#229e68" stroke-width="2" fill="#162921"/>
+                <line x1="160" y1="26" x2="160" y2="154" stroke="#229e68" stroke-width="1.5"/>
+                <circle cx="160" cy="90" r="24" stroke="#d89d2b" stroke-width="2"/>
+                <rect x="28" y="60" width="32" height="60" stroke="#229e68" stroke-width="1.5"/>
+                <rect x="260" y="60" width="32" height="60" stroke="#229e68" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="deck-body">
+              <h3 class="deck-title">World Cup 2026</h3>
+              <p class="deck-desc">Tournament scale across North America, match endurance math, key schedule dates, and a live football trivia quiz.</p>
+              <div class="deck-footer">
+                <span class="deck-slides">03 / 11 slides</span>
+                <span class="deck-open">
+                  <span>Open presentation</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </li>
+
+        <li class="deck-item" data-category="sports">
+          <a class="deck-card" href="/yoga">
+            <div class="stage-preview is-editorial" aria-hidden="true">
+              <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="180" fill="#efe8dc"/>
+                <rect x="34" y="34" width="110" height="112" rx="6" fill="#c24d26"/>
+                <line x1="168" y1="54" x2="282" y2="54" stroke="#191714" stroke-width="3"/>
+                <line x1="168" y1="84" x2="262" y2="84" stroke="#534f49" stroke-width="2"/>
+                <line x1="168" y1="108" x2="242" y2="108" stroke="#534f49" stroke-width="2"/>
+                <circle cx="89" cy="90" r="24" stroke="#fbf9f5" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="deck-body">
+              <h3 class="deck-title">Entrepreneurial Skills</h3>
+              <p class="deck-desc">Core traits, business models, risk-bearing functions, myths versus reality, and the venture career lifecycle.</p>
+              <div class="deck-footer">
+                <span class="deck-slides">04 / 10 slides</span>
+                <span class="deck-open">
+                  <span>Open presentation</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </li>
+
+        <li class="deck-item" data-category="humanities">
+          <a class="deck-card" href="/frenchv2">
+            <div class="stage-preview is-atelier" aria-hidden="true">
+              <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="180" fill="#23211f"/>
+                <rect x="32" y="20" width="236" height="140" rx="6" fill="#f8f5ec"/>
+                <rect x="268" y="32" width="18" height="26" rx="2" fill="#98d4bb"/>
+                <rect x="268" y="64" width="18" height="26" rx="2" fill="#e8b89a"/>
+                <rect x="268" y="96" width="18" height="26" rx="2" fill="#a8d0e0"/>
+                <line x1="60" y1="64" x2="188" y2="64" stroke="#b5333f" stroke-width="3"/>
+                <line x1="60" y1="92" x2="232" y2="92" stroke="#1b1917" stroke-width="1.5" opacity="0.4"/>
+                <line x1="60" y1="112" x2="210" y2="112" stroke="#1b1917" stroke-width="1.5" opacity="0.4"/>
+              </svg>
+            </div>
+            <div class="deck-body">
+              <h3 class="deck-title">Nos Loisirs (Présentation de Français)</h3>
+              <p class="deck-desc">Atelier notebook deck introducing four friends and their hobbies across technology, cricket, travel, badminton, and Chapter 6 vocabulary.</p>
+              <div class="deck-footer">
+                <span class="deck-slides">05 / 9 slides</span>
+                <span class="deck-open">
+                  <span>Open presentation</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="archive-section" id="archive" aria-labelledby="archive-heading">
+      <div class="archive-header">
+        <h2 class="archive-heading" id="archive-heading">Earlier editions</h2>
+        <p class="archive-note">Original classroom editions upgraded to the 16:9 stage.</p>
+      </div>
+      <ul class="archive-list" role="list">
+        <li>
+          <a class="archive-link" href="/french">
+            <span class="archive-link-title">Les Temps et La Conjugaison</span>
+            <span class="archive-link-meta">/french</span>
+          </a>
+        </li>
+        <li>
+          <a class="archive-link" href="/science">
+            <span class="archive-link-title">Improvement in Food Resources (Edition 1)</span>
+            <span class="archive-link-meta">/science</span>
+          </a>
+        </li>
+      </ul>
+    </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>D’Slides by Dhairya Shah</span>
+      <a class="footer-link" href="https://slides.d-verse.in">slides.d-verse.in</a>
+    </div>
+  </footer>
+
   <script>
-    (function() {
-      const stage = document.getElementById('centerStage');
-      const trigger = document.getElementById('masterTrigger');
-      const glow = document.getElementById('ambientGlow');
-      const links = Array.from(document.querySelectorAll('.deck-link'));
-      let isExpanded = false;
+    (function () {
+      const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+      const items = Array.from(document.querySelectorAll('.deck-item'));
 
-      // Discreet Micro-haptic Audio Synthesizer (Pure Web Audio API, ultra-quiet tactile feedback)
-      let audioCtx = null;
-      function playMicroTick(pitch = 600, duration = 0.015, gainVal = 0.012) {
-        try {
-          if (!audioCtx) {
-            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-            if (AudioContextClass) audioCtx = new AudioContextClass();
-          }
-          if (audioCtx && audioCtx.state === 'suspended') {
-            audioCtx.resume();
-          }
-          if (!audioCtx) return;
-
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(pitch, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(pitch * 0.4, audioCtx.currentTime + duration);
-
-          gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + duration);
-        } catch (_) {}
-      }
-
-      function toggleState(forceState) {
-        isExpanded = typeof forceState === 'boolean' ? forceState : !isExpanded;
-        stage.classList.toggle('expanded', isExpanded);
-        trigger.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
-        playMicroTick(isExpanded ? 520 : 380, 0.02, 0.018);
-      }
-
-      trigger.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleState();
-      });
-
-      // Close when clicking outside the stage
-      document.addEventListener('click', (e) => {
-        if (isExpanded && !stage.contains(e.target)) {
-          toggleState(false);
-        }
-      });
-
-      // Subtle ambient spotlight tracking
-      window.addEventListener('pointermove', (e) => {
-        const x = (e.clientX / window.innerWidth) * 100;
-        const y = (e.clientY / window.innerHeight) * 100;
-        document.documentElement.style.setProperty('--x', `${x}%`);
-        document.documentElement.style.setProperty('--y', `${y}%`);
-      }, { passive: true });
-
-      // Tactile sound on hover
-      links.forEach((link) => {
-        link.addEventListener('mouseenter', () => {
-          playMicroTick(760, 0.012, 0.009);
+      function applyFilter(category) {
+        buttons.forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.filter === category ? 'true' : 'false');
         });
-      });
-
-      // Keyboard Accessibility
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && isExpanded) {
-          toggleState(false);
-          trigger.focus();
-        } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && isExpanded) {
-          e.preventDefault();
-          const currentIndex = links.indexOf(document.activeElement);
-          let nextIndex = 0;
-          if (e.key === 'ArrowDown') {
-            nextIndex = currentIndex < links.length - 1 ? currentIndex + 1 : 0;
-          } else {
-            nextIndex = currentIndex > 0 ? currentIndex - 1 : links.length - 1;
-          }
-          links[nextIndex].focus();
-          playMicroTick(700, 0.01, 0.007);
-        }
-      });
-
-      // URL hash deep linking (e.g. slides.d-verse.in/#list opens immediately)
-      if (window.location.hash === '#list' || window.location.hash === '#all') {
-        toggleState(true);
+        items.forEach((item) => {
+          const match = category === 'all' || item.dataset.category === category;
+          item.classList.toggle('is-hidden', !match);
+        });
       }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+      });
     })();
   </script>
-
 </body>
 </html>
